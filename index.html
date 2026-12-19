@@ -13,6 +13,7 @@
       --green-soft: #dcfce7;
       --white: #ffffff;
       --gray-bg: #f1f5f9;
+      --page-bg: #f1f5f9;
       --gray-border: #e2e8f0;
       --text: #0f172a;
       --muted: #475569;
@@ -20,18 +21,29 @@
       --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       font-family: "Segoe UI", Arial, sans-serif;
-      background: var(--gray-bg);
+      background: var(--page-bg);
       color: var(--text);
       line-height: 1.6;
+      transition: background-color 0.7s ease;
     }
 
-    /* Navegación */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green-bright), #38bdf8);
+      z-index: 120;
+      transition: width 0.1s linear;
+    }
+
     .navbar {
       position: sticky;
       top: 0;
@@ -75,12 +87,12 @@
       font-size: 0.92rem;
       transition: background 0.2s, color 0.2s;
     }
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a.active {
       background: var(--green);
       color: var(--white);
     }
 
-    /* Portada */
     .hero {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 62%, #14532d 100%);
       color: var(--white);
@@ -105,6 +117,11 @@
       font-size: 1.05rem;
       max-width: 540px;
     }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -124,14 +141,27 @@
       background: #4ade80;
       transform: translateY(-2px);
     }
-    .hero-svg {
+    .btn-secondary {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .btn-secondary:hover {
+      background: var(--navy-soft);
+    }
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      border-radius: 10px;
+    }
+    .hero-img {
       width: 100%;
-      height: auto;
+      height: 320px;
+      object-fit: cover;
       border-radius: 20px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      display: block;
     }
 
-    /* Secciones */
     main {
       max-width: 1120px;
       margin: 0 auto;
@@ -142,7 +172,12 @@
       scroll-margin-top: 76px;
     }
     .section-head {
-      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 20px;
     }
     .tag {
       display: inline-block;
@@ -163,8 +198,40 @@
       margin: 0;
       color: var(--muted);
     }
+    .section-counter {
+      background: var(--white);
+      border: 1px solid var(--gray-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
 
-    /* Grids y tarjetas */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--gray-border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -174,50 +241,220 @@
       background: var(--white);
       border: 1px solid var(--gray-border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow);
       transition: transform 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
     }
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--green-bright);
     }
-    .card-art {
+    .card.hidden-item { display: none; }
+    .card-photo {
       width: 100%;
-      height: 120px;
+      height: 155px;
+      object-fit: cover;
       border-radius: 12px;
       margin-bottom: 14px;
       display: block;
-    }
-    .icon-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--green-soft);
-      color: var(--green);
-      display: grid;
-      place-items: center;
-      margin-bottom: 12px;
+      background: var(--navy-soft);
     }
     .card h3 {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       color: var(--navy);
       font-size: 1.15rem;
     }
     .card p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .benefit {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--gray-border);
-      font-size: 0.9rem;
-      color: var(--navy);
+      font-size: 0.94rem;
     }
 
-    /* Calculadora IMC */
+    /* Acordeón enriquecido con pestañas internas */
+    .expand-toggle {
+      margin-top: 12px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--gray-bg);
+      color: var(--navy);
+      border: 1px solid var(--gray-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .expand-toggle:hover {
+      border-color: var(--green);
+      background: #eefaf2;
+    }
+    .expand-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+      background: #f8fafc;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+    .expand-panel.open {
+      max-height: 360px;
+      border-color: var(--gray-border);
+      padding: 12px;
+    }
+    .tab-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tab-mini {
+      border: 1px solid var(--gray-border);
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-mini.active {
+      background: var(--green);
+      color: var(--white);
+      border-color: var(--green);
+    }
+    .tab-body {
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+    .tab-body ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .card-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 14px;
+    }
+    .done-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #166534;
+      background: var(--green-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: none;
+    }
+    .done-pill.visible { display: inline-block; }
+
+    .photo-card { padding: 0; overflow: hidden; }
+    .photo-card img {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .panel-box {
+      background: var(--white);
+      border: 1px solid var(--gray-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 14px;
+      background: var(--green-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 18px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--green-bright);
+      transition: width 0.25s ease;
+    }
+    .habit-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .habit-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--gray-bg);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .habit-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .quiz-option {
+      text-align: left;
+      background: var(--gray-bg);
+      color: var(--navy);
+      border: 1px solid var(--gray-border);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quiz-option.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .quiz-option.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .quiz-feedback {
+      background: var(--gray-bg);
+      border-left: 4px solid var(--green);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+
     .imc-box {
       background: var(--white);
       border: 1px solid var(--gray-border);
@@ -227,7 +464,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 28px;
-      align-items: center;
+      align-items: start;
     }
     .form-row {
       display: grid;
@@ -235,435 +472,609 @@
       gap: 14px;
       margin-bottom: 16px;
     }
-    label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-    input[type="number"] {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      font-size: 1rem;
-    }
-    .imc-result {
-      background: var(--gray-bg);
-      border-left: 5px solid var(--green);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .imc-value {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--navy);
-      margin: 4px 0;
-    }
-    .disclaimer {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    label { display: block; font-weight: 600; font-size: 0.92rem; color: var(--navy); margin-bottom: 6px; }
+    input[type="number"] { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 1rem; }
+    .imc-result { background: var(--gray-bg); border-left: 5px solid var(--green); border-radius: 12px; padding: 20px; }
+    .imc-value { font-size: 2.2rem; font-weight: 800; color: var(--navy); margin: 4px 0; }
+    .disclaimer { margin-top: 10px; font-size: 0.85rem; color: var(--muted); }
+    .history-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+    .history-table th, .history-table td { padding: 9px 10px; border-bottom: 1px solid var(--gray-border); text-align: left; }
 
-    /* Consejos y Sobre nosotros */
-    .tips-list {
-      display: grid;
-      gap: 14px;
-    }
-    .tip-item {
-      background: var(--white);
-      border: 1px solid var(--gray-border);
-      border-radius: var(--radius);
-      padding: 18px 22px;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s;
-    }
-    .tip-item:hover { transform: translateX(4px); }
-    .tip-item h3 { margin: 0 0 6px; color: var(--navy); }
-    .tip-item p { margin: 0; color: var(--muted); }
-
-    .about-box {
-      background: var(--white);
-      border: 1px solid var(--gray-border);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.4fr 0.6fr;
-      gap: 24px;
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: none;
       align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
     }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--white); border-radius: 18px; max-width: 600px; width: 100%; overflow: hidden; }
+    .modal-card img { width: 100%; height: 270px; object-fit: cover; display: block; }
+    .modal-content { padding: 22px; }
+    .modal-close { float: right; background: var(--gray-bg); border: 1px solid var(--gray-border); border-radius: 8px; padding: 6px 11px; cursor: pointer; font-weight: 700; }
 
-    /* Footer */
-    footer {
-      background: var(--navy);
-      color: #cbd5e1;
-      padding: 36px 20px;
-    }
-    .footer-grid {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
-    }
-    footer h4 { color: var(--white); margin: 0 0 10px; }
-    footer ul { list-style: none; padding: 0; margin: 0; }
-    footer li { margin-bottom: 6px; }
-    footer a { color: #cbd5e1; text-decoration: none; }
-    footer a:hover { color: var(--green-bright); }
-    .footer-bottom {
-      max-width: 1120px;
-      margin: 24px auto 0;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 0.9rem;
-      text-align: center;
-    }
+    footer { background: var(--navy); color: #cbd5e1; padding: 36px 20px; text-align: center; }
 
     @media (max-width: 820px) {
-      .hero-grid, .imc-box, .about-box { grid-template-columns: 1fr; }
+      .hero-grid, .imc-box { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <nav class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="#inicio">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <circle cx="14" cy="14" r="13" fill="#22c55e" />
-          <path d="M6 15h4l2.5-6 3 12 2.5-6H22" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        VidaEnMovimiento
-      </a>
+      <a class="brand" href="#inicio">VidaEnMovimiento</a>
       <ul class="nav-links">
         <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#salud">Salud</a></li>
+        <li><a href="#galeria">Galería</a></li>
         <li><a href="#deportes">Deportes</a></li>
         <li><a href="#nutricion">Nutrición</a></li>
-        <li><a href="#consejos">Consejos</a></li>
-        <li><a href="#calculadoras">Calculadoras</a></li>
-        <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
+        <li><a href="#seguimiento">Seguimiento</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#calculadoras">IMC</a></li>
       </ul>
     </div>
   </nav>
 
-  <header class="hero" id="inicio">
+  <header class="hero" id="inicio" data-bg="#f1f5f9">
     <div class="hero-grid">
       <div>
         <span class="tag">Proyecto Académico • Bienestar</span>
         <h1>Cuida tu salud, vive en movimiento</h1>
-        <p>Explora hábitos diarios, disciplinas deportivas, alimentación equilibrada y herramientas prácticas para construir una vida más activa y saludable.</p>
-        <a class="btn" href="#salud">Explorar la página →</a>
+        <p>Explora disciplinas deportivas, planes nutricionales interactivos, seguimiento diario y quizzes.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#deportes">Explorar deportes →</a>
+          <a class="btn btn-secondary" href="#nutricion">Ver nutrición</a>
+        </div>
       </div>
-
-      <!-- Ilustración SVG de personas practicando deporte -->
-      <svg class="hero-svg" viewBox="0 0 480 310" role="img" aria-label="Ilustración de personas practicando deporte">
-        <defs>
-          <linearGradient id="bgHero" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1e293b" />
-            <stop offset="100%" stop-color="#15803d" />
-          </linearGradient>
-        </defs>
-        <rect width="480" height="310" fill="url(#bgHero)" />
-        <circle cx="395" cy="70" r="42" fill="#4ade80" opacity="0.28" />
-        <path d="M0 245 Q130 205 260 238 T480 218 L480 310 L0 310 Z" fill="#0f172a" opacity="0.65" />
-        <!-- Corredor 1 -->
-        <circle cx="155" cy="96" r="18" fill="#ffffff" />
-        <path d="M155 114 L138 176 L102 222 M138 176 L178 214 M148 134 L198 118 M148 134 L112 154" stroke="#4ade80" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        <!-- Deportista 2 -->
-        <circle cx="305" cy="112" r="16" fill="#e2e8f0" />
-        <path d="M305 128 L295 184 L268 232 M295 184 L334 226 M300 144 L262 162 M300 144 L344 134" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        <!-- Pulso -->
-        <polyline points="42,272 95,272 115,248 135,292 156,262 178,272 438,272" stroke="#22c55e" stroke-width="4" fill="none" stroke-linecap="round" />
-      </svg>
+      <img class="hero-img" src="img/presentacion.jpg" alt="Presentación de VidaEnMovimiento" />
     </div>
   </header>
 
   <main>
-    <!-- 4. Salud -->
-    <section id="salud">
+    <section id="galeria" data-bg="#eef6f2">
       <div class="section-head">
-        <span class="tag">Bienestar integral</span>
-        <h2>Salud</h2>
-        <p>Pilares fundamentales para mantener el cuerpo y la mente en equilibrio.</p>
+        <div>
+          <span class="tag">Pilares visuales</span>
+          <h2>Guías principales</h2>
+        </div>
       </div>
       <div class="grid-3">
-        <article class="card">
-          <div class="icon-badge">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12C19 16.5 12 21 12 21z"/></svg>
+        <article class="card photo-card">
+          <img src="img/salud.jpg" alt="Salud y descanso" loading="lazy" />
+          <div class="photo-body">
+            <h3>Salud y descanso</h3>
+            <p>Sueño reparador, pausas activas y bienestar mental.</p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="abrirModal('Salud y descanso', 'img/salud.jpg', 'Dormir 7–9 horas y hacer pausas activas mejora memoria y ánimo.', 'guia-salud')">Ampliar foto</button>
           </div>
-          <h3>Importancia de cuidar la salud</h3>
-          <p>Prevenir enfermedades y sostener la energía diaria permite estudiar, trabajar y disfrutar con mayor calidad de vida.</p>
         </article>
-        <article class="card">
-          <div class="icon-badge">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <article class="card photo-card">
+          <img src="img/deportes.jpg" alt="Deportes" loading="lazy" />
+          <div class="photo-body">
+            <h3>Deportes</h3>
+            <p>Disciplinas con rutinas desplegables y pestañas técnicas.</p>
+            <a href="#deportes" class="btn btn-sm">Ir a deportes</a>
           </div>
-          <h3>Hábitos saludables</h3>
-          <p>Pequeñas rutinas constantes —como moverse cada día y organizar horarios— son más efectivas que cambios extremos.</p>
         </article>
-        <article class="card">
-          <div class="icon-badge">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <article class="card photo-card">
+          <img src="img/nutricion.jpg" alt="Nutrición" loading="lazy" />
+          <div class="photo-body">
+            <h3>Nutrición</h3>
+            <p>Ejemplos de platos, snacks y pautas de hidratación.</p>
+            <a href="#nutricion" class="btn btn-sm">Ir a nutrición</a>
           </div>
-          <h3>Importancia de dormir bien</h3>
-          <p>Dormir entre 7 y 9 horas favorece la reparación muscular, la memoria y la regulación hormonal.</p>
-        </article>
-        <article class="card">
-          <div class="icon-badge">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-          </div>
-          <h3>Hidratación</h3>
-          <p>Beber agua a lo largo del día regula la temperatura corporal, apoya la digestión y evita la fatiga temprana.</p>
-        </article>
-        <article class="card">
-          <div class="icon-badge">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-          </div>
-          <h3>Salud mental</h3>
-          <p>Las pausas activas, el contacto social y la gestión del estrés reducen la ansiedad y mejoran el enfoque.</p>
-        </article>
-        <article class="card">
-          <div class="icon-badge">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <h3>Beneficios de la actividad física</h3>
-          <p>Fortalece el corazón, mejora la densidad ósea, aumenta la resistencia y eleva el estado de ánimo.</p>
         </article>
       </div>
     </section>
 
-    <!-- 5. Deportes -->
-    <section id="deportes">
+    <!-- Deportes interactivos -->
+    <section id="deportes" data-bg="#e4f1fa">
       <div class="section-head">
-        <span class="tag">Disciplinas</span>
-        <h2>Deportes</h2>
-        <p>Opciones variadas para entrenar fuerza, coordinación y resistencia.</p>
+        <div>
+          <span class="tag">Disciplinas</span>
+          <h2>Deportes interactivos</h2>
+          <p>Despliega cada disciplina para cambiar entre rutina, beneficios y nivel.</p>
+        </div>
+        <span class="section-counter" id="contadorDeportes">0/6 completados</span>
       </div>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+        <button type="button" class="filter-btn" data-filter="equipo">Equipo</button>
+        <button type="button" class="filter-btn" data-filter="resistencia">Resistencia</button>
+        <button type="button" class="filter-btn" data-filter="agua">Agua</button>
+      </div>
+
       <div class="grid-3">
-        <article class="card">
-          <svg class="card-art" viewBox="0 0 320 120"><rect width="320" height="120" fill="#0f172a"/><circle cx="160" cy="60" r="36" fill="#ffffff"/><polygon points="160,34 182,50 174,77 146,77 138,50" fill="#0f172a"/><circle cx="265" cy="30" r="24" fill="#22c55e" opacity="0.25"/></svg>
+        <article class="card" data-category="equipo resistencia" data-item-id="dep-futbol">
+          <img class="card-photo" src="img/futbol.jpg" alt="Fútbol" loading="lazy" />
           <h3>Fútbol</h3>
-          <p>Deporte colectivo de alta dinámica con sprints, cambios de ritmo y trabajo táctico.</p>
-          <div class="benefit"><strong>Beneficios:</strong> Resistencia cardiovascular, agilidad y trabajo en equipo.</div>
+          <p>Velocidad, coordinación y trabajo táctico en cancha.</p>
+          <button type="button" class="expand-toggle" onclick="togglePanel(this)"><span>Ver detalles interactivos</span><span>+</span></button>
+          <div class="expand-panel">
+            <div class="tab-row">
+              <button type="button" class="tab-mini active" onclick="setTab(this, 'rutina')">Rutina</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'beneficios')">Beneficios</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'tip')">Tip</button>
+            </div>
+            <div class="tab-body" data-tab-content="rutina"><ul><li>10 min trote + pases</li><li>25 min partido reducido</li><li>10 min estiramiento</li></ul></div>
+            <div class="tab-body" data-tab-content="beneficios" hidden>Resistencia cardiovascular, agilidad y comunicación.</div>
+            <div class="tab-body" data-tab-content="tip" hidden>Usa calzado adecuado y calienta tobillos antes de esprintar.</div>
+          </div>
+          <div class="card-footer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCompletado('dep-futbol')">Marcar hecho</button>
+            <span class="done-pill" data-badge="dep-futbol">Hecho</span>
+          </div>
         </article>
 
-        <article class="card">
-          <svg class="card-art" viewBox="0 0 320 120"><rect width="320" height="120" fill="#1e293b"/><circle cx="160" cy="60" r="36" fill="#ea580c"/><path d="M124 60h72M160 24v72M134 34c16 16 16 36 0 52M186 34c-16 16-16 36 0 52" stroke="#0f172a" stroke-width="4" fill="none"/></svg>
+        <article class="card" data-category="equipo" data-item-id="dep-basket">
+          <img class="card-photo" src="img/baloncesto.jpg" alt="Baloncesto" loading="lazy" />
           <h3>Baloncesto</h3>
-          <p>Combina saltos, desplazamientos laterales rápidos, precisión y lectura de juego.</p>
-          <div class="benefit"><strong>Beneficios:</strong> Potencia de tren inferior, reflejos y coordinación.</div>
+          <p>Saltos, desplazamientos laterales y precisión.</p>
+          <button type="button" class="expand-toggle" onclick="togglePanel(this)"><span>Ver detalles interactivos</span><span>+</span></button>
+          <div class="expand-panel">
+            <div class="tab-row">
+              <button type="button" class="tab-mini active" onclick="setTab(this, 'rutina')">Rutina</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'beneficios')">Beneficios</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'tip')">Tip</button>
+            </div>
+            <div class="tab-body" data-tab-content="rutina"><ul><li>Drible con ambas manos</li><li>3 rondas de tiros</li><li>Defensa lateral 3x3</li></ul></div>
+            <div class="tab-body" data-tab-content="beneficios" hidden>Potencia de piernas, reflejos y coordinación.</div>
+            <div class="tab-body" data-tab-content="tip" hidden>Alterna tiros cercanos antes de intentar triples.</div>
+          </div>
+          <div class="card-footer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCompletado('dep-basket')">Marcar hecho</button>
+            <span class="done-pill" data-badge="dep-basket">Hecho</span>
+          </div>
         </article>
 
-        <article class="card">
-          <svg class="card-art" viewBox="0 0 320 120"><rect width="320" height="120" fill="#0f172a"/><path d="M0 72 Q40 54 80 72 T160 72 T240 72 T320 72 L320 120 L0 120 Z" fill="#0284c7"/><path d="M0 90 Q40 74 80 90 T160 90 T240 90 T320 90 L320 120 L0 120 Z" fill="#22c55e" opacity="0.55"/></svg>
+        <article class="card" data-category="agua resistencia" data-item-id="dep-natacion">
+          <img class="card-photo" src="img/natacion.jpg" alt="Natación" loading="lazy" />
           <h3>Natación</h3>
-          <p>Ejercicio completo en el agua que involucra casi todos los grupos musculares.</p>
-          <div class="benefit"><strong>Beneficios:</strong> Bajo impacto articular y gran capacidad pulmonar.</div>
+          <p>Trabajo corporal completo con bajo impacto articular.</p>
+          <button type="button" class="expand-toggle" onclick="togglePanel(this)"><span>Ver detalles interactivos</span><span>+</span></button>
+          <div class="expand-panel">
+            <div class="tab-row">
+              <button type="button" class="tab-mini active" onclick="setTab(this, 'rutina')">Rutina</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'beneficios')">Beneficios</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'tip')">Tip</button>
+            </div>
+            <div class="tab-body" data-tab-content="rutina"><ul><li>200 m suaves</li><li>Series de crol con pausa</li><li>100 m relajación</li></ul></div>
+            <div class="tab-body" data-tab-content="beneficios" hidden>Capacidad pulmonar, espalda fuerte y cero impacto.</div>
+            <div class="tab-body" data-tab-content="tip" hidden>Exhala bajo el agua de forma continua.</div>
+          </div>
+          <div class="card-footer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCompletado('dep-natacion')">Marcar hecho</button>
+            <span class="done-pill" data-badge="dep-natacion">Hecho</span>
+          </div>
         </article>
 
-        <article class="card">
-          <svg class="card-art" viewBox="0 0 320 120"><rect width="320" height="120" fill="#1e293b"/><line x1="20" y1="96" x2="300" y2="96" stroke="#22c55e" stroke-width="6"/><circle cx="150" cy="42" r="12" fill="#ffffff"/><path d="M150 54l-16 28-24 14M134 82l32 14M144 62l34-12" stroke="#4ade80" stroke-width="7" stroke-linecap="round" fill="none"/></svg>
+        <article class="card" data-category="resistencia" data-item-id="dep-atletismo">
+          <img class="card-photo" src="img/atletismo.jpg" alt="Atletismo" loading="lazy" />
           <h3>Atletismo</h3>
-          <p>Base de la actividad física: caminar rápido, trotar, correr o pruebas de pista.</p>
-          <div class="benefit"><strong>Beneficios:</strong> Eficiencia metabólica, disciplina y salud ósea.</div>
+          <p>Base aeróbica: caminata rápida, trote y técnica.</p>
+          <button type="button" class="expand-toggle" onclick="togglePanel(this)"><span>Ver detalles interactivos</span><span>+</span></button>
+          <div class="expand-panel">
+            <div class="tab-row">
+              <button type="button" class="tab-mini active" onclick="setTab(this, 'rutina')">Rutina</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'beneficios')">Beneficios</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'tip')">Tip</button>
+            </div>
+            <div class="tab-body" data-tab-content="rutina"><ul><li>3 min trote / 1 min caminata</li><li>Repetir 6–7 veces</li><li>Movilidad de cadera</li></ul></div>
+            <div class="tab-body" data-tab-content="beneficios" hidden>Eficiencia metabólica y salud ósea.</div>
+            <div class="tab-body" data-tab-content="tip" hidden>Evita aumentar distancia más de 10% por semana.</div>
+          </div>
+          <div class="card-footer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCompletado('dep-atletismo')">Marcar hecho</button>
+            <span class="done-pill" data-badge="dep-atletismo">Hecho</span>
+          </div>
         </article>
 
-        <article class="card">
-          <svg class="card-art" viewBox="0 0 320 120"><rect width="320" height="120" fill="#0f172a"/><circle cx="105" cy="78" r="24" stroke="#38bdf8" stroke-width="6" fill="none"/><circle cx="215" cy="78" r="24" stroke="#38bdf8" stroke-width="6" fill="none"/><path d="M105 78l48-30h52l10 30M153 48l12 30" stroke="#22c55e" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+        <article class="card" data-category="resistencia" data-item-id="dep-ciclismo">
+          <img class="card-photo" src="img/ciclismo.jpg" alt="Ciclismo" loading="lazy" />
           <h3>Ciclismo</h3>
-          <p>Ideal para trayectos urbanos, rutas recreativas o entrenamiento aeróbico de larga duración.</p>
-          <div class="benefit"><strong>Beneficios:</strong> Fuerza en piernas y movilidad sostenible.</div>
+          <p>Resistencia sostenible en ruta o ciudad.</p>
+          <button type="button" class="expand-toggle" onclick="togglePanel(this)"><span>Ver detalles interactivos</span><span>+</span></button>
+          <div class="expand-panel">
+            <div class="tab-row">
+              <button type="button" class="tab-mini active" onclick="setTab(this, 'rutina')">Rutina</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'beneficios')">Beneficios</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'tip')">Tip</button>
+            </div>
+            <div class="tab-body" data-tab-content="rutina"><ul><li>35 min cadencia media</li><li>2 cuestas cortas</li><li>Hidratación cada 15 min</li></ul></div>
+            <div class="tab-body" data-tab-content="beneficios" hidden>Fuerza de cuádriceps y movilidad articular.</div>
+            <div class="tab-body" data-tab-content="tip" hidden>Ajusta la altura del sillín para no forzar rodillas.</div>
+          </div>
+          <div class="card-footer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCompletado('dep-ciclismo')">Marcar hecho</button>
+            <span class="done-pill" data-badge="dep-ciclismo">Hecho</span>
+          </div>
         </article>
 
-        <article class="card">
-          <svg class="card-art" viewBox="0 0 320 120"><rect width="320" height="120" fill="#1e293b"/><line x1="160" y1="18" x2="160" y2="108" stroke="#e2e8f0" stroke-width="4" stroke-dasharray="6 6"/><circle cx="115" cy="56" r="22" fill="#f8fafc"/><path d="M98 44l34 24M128 42l-26 28" stroke="#16a34a" stroke-width="4"/></svg>
+        <article class="card" data-category="equipo" data-item-id="dep-voley">
+          <img class="card-photo" src="img/voleibol.jpg" alt="Voleibol" loading="lazy" />
           <h3>Voleibol</h3>
-          <p>Juego de ritmo ágil basado en comunicación, salto y control del balón.</p>
-          <div class="benefit"><strong>Beneficios:</strong> Coordinación ojo-mano, salto y trabajo en equipo.</div>
+          <p>Reflejos, salto y coordinación en equipo.</p>
+          <button type="button" class="expand-toggle" onclick="togglePanel(this)"><span>Ver detalles interactivos</span><span>+</span></button>
+          <div class="expand-panel">
+            <div class="tab-row">
+              <button type="button" class="tab-mini active" onclick="setTab(this, 'rutina')">Rutina</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'beneficios')">Beneficios</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'tip')">Tip</button>
+            </div>
+            <div class="tab-body" data-tab-content="rutina"><ul><li>Antebrazo en pareja</li><li>Práctica de saque</li><li>Sets rotativos</li></ul></div>
+            <div class="tab-body" data-tab-content="beneficios" hidden>Coordinación ojo-mano y potencia de salto.</div>
+            <div class="tab-body" data-tab-content="tip" hidden>Comunica siempre quién va por el balón.</div>
+          </div>
+          <div class="card-footer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCompletado('dep-voley')">Marcar hecho</button>
+            <span class="done-pill" data-badge="dep-voley">Hecho</span>
+          </div>
         </article>
       </div>
     </section>
 
-    <!-- 6. Nutrición -->
-    <section id="nutricion">
+    <!-- Nutrición interactiva -->
+    <section id="nutricion" data-bg="#f7f4e8">
       <div class="section-head">
-        <span class="tag">Combustible diario</span>
-        <h2>Nutrición</h2>
-        <p>Alimentación variada para acompañar el estudio y el entrenamiento.</p>
+        <div>
+          <span class="tag">Combustible diario</span>
+          <h2>Nutrición interactiva</h2>
+          <p>Explora platos, porciones y recomendaciones con pestañas desplegables.</p>
+        </div>
+        <span class="section-counter" id="contadorNutricion">0/4 aplicados</span>
       </div>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+        <button type="button" class="filter-btn" data-filter="base">Base</button>
+        <button type="button" class="filter-btn" data-filter="energia">Energía</button>
+        <button type="button" class="filter-btn" data-filter="hidratacion">Hidratación</button>
+      </div>
+
       <div class="grid-3">
-        <article class="card">
-          <svg class="card-art" viewBox="0 0 320 120"><rect width="320" height="120" fill="#dcfce7"/><circle cx="160" cy="60" r="42" fill="#ffffff" stroke="#16a34a" stroke-width="5"/><path d="M160 18v84M118 60h84" stroke="#22c55e" stroke-width="4"/></svg>
-          <h3>Alimentación equilibrada</h3>
-          <p>Distribuye tus comidas combinando carbohidratos complejos, proteínas, grasas saludables y fibra.</p>
+        <article class="card" data-category="base energia" data-item-id="nut-plato">
+          <img class="card-photo" src="img/plato-saludable.jpg" alt="Plato saludable" loading="lazy" />
+          <h3>Plato equilibrado</h3>
+          <p>Proporción práctica para almuerzos y cenas.</p>
+          <button type="button" class="expand-toggle" onclick="togglePanel(this)"><span>Ver menú y guía</span><span>+</span></button>
+          <div class="expand-panel">
+            <div class="tab-row">
+              <button type="button" class="tab-mini active" onclick="setTab(this, 'rutina')">Menú</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'beneficios')">Porciones</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'tip')">Tip</button>
+            </div>
+            <div class="tab-body" data-tab-content="rutina"><ul><li>Pollo o menestra</li><li>Arroz integral o papa</li><li>Ensalada variada</li></ul></div>
+            <div class="tab-body" data-tab-content="beneficios" hidden>50% vegetales, 25% proteína, 25% carbohidrato.</div>
+            <div class="tab-body" data-tab-content="tip" hidden>Sirve primero los vegetales para mejorar saciedad.</div>
+          </div>
+          <div class="card-footer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCompletado('nut-plato')">Aplicar hoy</button>
+            <span class="done-pill" data-badge="nut-plato">Aplicado</span>
+          </div>
         </article>
-        <article class="card">
-          <svg class="card-art" viewBox="0 0 320 120"><rect width="320" height="120" fill="#f1f5f9"/><circle cx="115" cy="64" r="26" fill="#22c55e"/><circle cx="195" cy="64" r="26" fill="#ef4444"/><path d="M115 38c6-12 18-14 24-12" stroke="#166534" stroke-width="5" fill="none"/></svg>
+
+        <article class="card" data-category="base" data-item-id="nut-frutas">
+          <img class="card-photo" src="img/frutas-verduras.jpg" alt="Frutas y verduras" loading="lazy" />
           <h3>Frutas y verduras</h3>
-          <p>Aportan vitaminas, minerales, antioxidantes y saciedad con excelente densidad nutricional.</p>
+          <p>Micronutrientes, fibra y antioxidantes diarios.</p>
+          <button type="button" class="expand-toggle" onclick="togglePanel(this)"><span>Ver menú y guía</span><span>+</span></button>
+          <div class="expand-panel">
+            <div class="tab-row">
+              <button type="button" class="tab-mini active" onclick="setTab(this, 'rutina')">Menú</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'beneficios')">Porciones</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'tip')">Tip</button>
+            </div>
+            <div class="tab-body" data-tab-content="rutina"><ul><li>Banano pre-entreno</li><li>Brócoli y zanahoria</li><li>Fruta entera de colación</li></ul></div>
+            <div class="tab-body" data-tab-content="beneficios" hidden>Apoya digestión, defensas y recuperación.</div>
+            <div class="tab-body" data-tab-content="tip" hidden>Lava y pica verduras al llegar del mercado.</div>
+          </div>
+          <div class="card-footer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCompletado('nut-frutas')">Aplicar hoy</button>
+            <span class="done-pill" data-badge="nut-frutas">Aplicado</span>
+          </div>
         </article>
-        <article class="card">
-          <svg class="card-art" viewBox="0 0 320 120"><rect width="320" height="120" fill="#0f172a"/><ellipse cx="160" cy="60" rx="52" ry="30" fill="#e2e8f0"/><ellipse cx="160" cy="60" rx="22" ry="15" fill="#eab308"/></svg>
-          <h3>Proteínas</h3>
-          <p>Legumbres, huevos, lácteos, carnes magras o tofu ayudan a reparar y mantener la masa muscular.</p>
-        </article>
-        <article class="card">
-          <svg class="card-art" viewBox="0 0 320 120"><rect width="320" height="120" fill="#e0f2fe"/><path d="M160 22 L195 72 A35 35 0 1 1 125 72 Z" fill="#0284c7"/></svg>
+
+        <article class="card" data-category="hidratacion" data-item-id="nut-agua">
+          <img class="card-photo" src="img/hidratacion.jpg" alt="Hidratación" loading="lazy" />
           <h3>Hidratación</h3>
-          <p>Prioriza agua natural antes, durante y después de entrenar; reserva bebidas deportivas solo si hace falta.</p>
+          <p>Agua constante para rendimiento físico y mental.</p>
+          <button type="button" class="expand-toggle" onclick="togglePanel(this)"><span>Ver menú y guía</span><span>+</span></button>
+          <div class="expand-panel">
+            <div class="tab-row">
+              <button type="button" class="tab-mini active" onclick="setTab(this, 'rutina')">Rutina</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'beneficios')">Beneficios</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'tip')">Tip</button>
+            </div>
+            <div class="tab-body" data-tab-content="rutina"><ul><li>Vaso al despertar</li><li>Botella en clases</li><li>Agua post-ejercicio</li></ul></div>
+            <div class="tab-body" data-tab-content="beneficios" hidden>Menos dolor de cabeza y mejor enfoque.</div>
+            <div class="tab-body" data-tab-content="tip" hidden>Añade rodajas de limón o menta si quieres variar.</div>
+          </div>
+          <div class="card-footer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCompletado('nut-agua')">Aplicar hoy</button>
+            <span class="done-pill" data-badge="nut-agua">Aplicado</span>
+          </div>
         </article>
-        <article class="card">
-          <svg class="card-art" viewBox="0 0 320 120"><rect width="320" height="120" fill="#dcfce7"/><rect x="85" y="34" width="150" height="52" rx="26" fill="#16a34a"/><circle cx="130" cy="60" r="10" fill="#dcfce7"/><circle cx="190" cy="60" r="10" fill="#dcfce7"/></svg>
-          <h3>Alimentos saludables</h3>
-          <p>Avena, frutos secos, yogur natural y cereales integrales son opciones prácticas para el día a día.</p>
+
+        <article class="card" data-category="energia" data-item-id="nut-snacks">
+          <img class="card-photo" src="img/snacks-sanos.jpg" alt="Snacks sanos" loading="lazy" />
+          <h3>Snacks saludables</h3>
+          <p>Opciones rápidas para jornadas de estudio.</p>
+          <button type="button" class="expand-toggle" onclick="togglePanel(this)"><span>Ver menú y guía</span><span>+</span></button>
+          <div class="expand-panel">
+            <div class="tab-row">
+              <button type="button" class="tab-mini active" onclick="setTab(this, 'rutina')">Menú</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'beneficios')">Beneficios</button>
+              <button type="button" class="tab-mini" onclick="setTab(this, 'tip')">Tip</button>
+            </div>
+            <div class="tab-body" data-tab-content="rutina"><ul><li>Yogur natural + fruta</li><li>Puñado de frutos secos</li><li>Avena con canela</li></ul></div>
+            <div class="tab-body" data-tab-content="beneficios" hidden>Energía estable sin picos de azúcar.</div>
+            <div class="tab-body" data-tab-content="tip" hidden>Porciona los frutos secos en un recipiente pequeño.</div>
+          </div>
+          <div class="card-footer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCompletado('nut-snacks')">Aplicar hoy</button>
+            <span class="done-pill" data-badge="nut-snacks">Aplicado</span>
+          </div>
         </article>
       </div>
     </section>
 
-    <!-- 7. Calculadora IMC -->
-    <section id="calculadoras">
+    <!-- Seguimiento diario -->
+    <section id="seguimiento" data-bg="#eaf7ef">
       <div class="section-head">
-        <span class="tag">Herramienta interactiva</span>
-        <h2>Calculadora de IMC</h2>
-        <p>Ingresa tu peso y altura para obtener una estimación orientativa del Índice de Masa Corporal.</p>
+        <div>
+          <span class="tag">Persistencia local</span>
+          <h2>Seguimiento de hábitos diarios</h2>
+        </div>
+      </div>
+      <div class="panel-box">
+        <div class="progress-header">
+          <span>Progreso de hoy</span>
+          <span id="progresoTexto">0%</span>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="progresoBarra"></div></div>
+        <div class="habit-list">
+          <label class="habit-item"><input type="checkbox" class="habit-check" data-habit="agua" /><span>Tomar agua suficiente</span></label>
+          <label class="habit-item"><input type="checkbox" class="habit-check" data-habit="movimiento" /><span>30 min de actividad física</span></label>
+          <label class="habit-item"><input type="checkbox" class="habit-check" data-habit="pausas" /><span>Pausas activas cada hora</span></label>
+          <label class="habit-item"><input type="checkbox" class="habit-check" data-habit="sueno" /><span>Dormir 7–9 horas</span></label>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="reiniciarHabitos">Reiniciar hábitos</button>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" data-bg="#e9f5f0">
+      <div class="section-head">
+        <div>
+          <span class="tag">Reto interactivo</span>
+          <h2>Quiz de bienestar</h2>
+        </div>
+      </div>
+      <div class="panel-box">
+        <div class="quiz-meta">
+          <span id="quizContador">Pregunta 1 de 3</span>
+          <span id="quizPuntaje">Puntaje: 0 | Mejor: 0</span>
+        </div>
+        <h3 id="quizPregunta"></h3>
+        <div class="quiz-options" id="quizOpciones"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-sm" id="quizSiguiente" disabled>Siguiente</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="quizReiniciar">Reiniciar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMC -->
+    <section id="calculadoras" data-bg="#edf2f7">
+      <div class="section-head">
+        <div>
+          <span class="tag">Herramienta</span>
+          <h2>Calculadora de IMC</h2>
+        </div>
       </div>
       <div class="imc-box">
         <form id="imcForm">
           <div class="form-row">
-            <div>
-              <label for="peso">Peso (kg)</label>
-              <input id="peso" type="number" step="0.1" min="20" max="300" value="70" required />
-            </div>
-            <div>
-              <label for="altura">Altura (cm)</label>
-              <input id="altura" type="number" step="0.5" min="100" max="250" value="175" required />
-            </div>
+            <div><label for="peso">Peso (kg)</label><input id="peso" type="number" step="0.1" value="70" required /></div>
+            <div><label for="altura">Altura (cm)</label><input id="altura" type="number" step="0.5" value="175" required /></div>
           </div>
-          <button class="btn" type="submit">Calcular IMC</button>
+          <div class="hero-actions">
+            <button class="btn" type="submit">Calcular y guardar</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="limpiarHistorial">Limpiar</button>
+          </div>
         </form>
-        <div class="imc-result" aria-live="polite">
-          <div>Resultado</div>
-          <div class="imc-value" id="imcValor">22.9</div>
-          <div id="imcCategoria"><strong>Interpretación:</strong> Peso normal (orientativo)</div>
-          <p class="disclaimer">Referencia académica: el IMC no distingue masa muscular ni grasa corporal; consulta a un profesional de salud para una evaluación clínica.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Consejos -->
-    <section id="consejos">
-      <div class="section-head">
-        <span class="tag">Guía práctica</span>
-        <h2>Consejos saludables</h2>
-        <p>Pequeñas decisiones que sostienen el bienestar a largo plazo.</p>
-      </div>
-      <div class="tips-list">
-        <article class="tip-item">
-          <h3>Cómo mantener una vida activa</h3>
-          <p>Agenda el ejercicio como una cita fija en tu semana y empieza con metas realistas que puedas repetir.</p>
-        </article>
-        <article class="tip-item">
-          <h3>Beneficios de caminar</h3>
-          <p>Caminar 20 a 30 minutos diarios mejora la circulación, despeja la mente y sirve como base ideal para principiantes.</p>
-        </article>
-        <article class="tip-item">
-          <h3>Importancia del descanso</h3>
-          <p>Incluye días de descanso o movilidad suave para evitar sobrecargas y sostener el rendimiento.</p>
-        </article>
-        <article class="tip-item">
-          <h3>Cómo evitar el sedentarismo</h3>
-          <p>Levántate cada 45–60 minutos de estudio o escritorio para estirar, caminar unos pasos y descansar la vista.</p>
-        </article>
-        <article class="tip-item">
-          <h3>Consejos para cuidar la salud</h3>
-          <p>Realiza calentamientos previos, mantén controles médicos preventivos y escucha las señales de tu cuerpo.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 9. Sobre nosotros -->
-    <section id="sobre-nosotros">
-      <div class="section-head">
-        <span class="tag">Identidad</span>
-        <h2>Sobre nosotros</h2>
-      </div>
-      <div class="about-box">
         <div>
-          <h3>¿Qué es VidaEnMovimiento?</h3>
-          <p><strong>VidaEnMovimiento</strong> es una iniciativa web académica enfocada en divulgar información clara sobre salud preventiva, deportes, nutrición y hábitos cotidianos.</p>
-          <p><strong>Objetivo y relevancia:</strong> Acercar recursos sencillos y visuales a estudiantes y público general para fomentar el movimiento constante y el autocuidado responsable.</p>
+          <div class="imc-result">
+            <div>Resultado</div>
+            <div class="imc-value" id="imcValor">22.9</div>
+            <div id="imcCategoria"><strong>Interpretación:</strong> Peso normal</div>
+            <p class="disclaimer">Referencia orientativa.</p>
+          </div>
+          <table class="history-table">
+            <thead><tr><th>Fecha</th><th>Peso</th><th>IMC</th><th>Estado</th></tr></thead>
+            <tbody id="historialImcBody"></tbody>
+          </table>
         </div>
-        <svg viewBox="0 0 180 140" aria-hidden="true">
-          <rect width="180" height="140" rx="18" fill="#0f172a" />
-          <circle cx="90" cy="70" r="40" fill="#22c55e" opacity="0.22" />
-          <path d="M62 74l18 18 38-42" stroke="#4ade80" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        </svg>
       </div>
     </section>
   </main>
 
-  <!-- 10. Pie de página -->
-  <footer>
-    <div class="footer-grid">
-      <div>
-        <h4>VidaEnMovimiento</h4>
-        <p>Educación en salud, deportes y hábitos saludables.</p>
-      </div>
-      <div>
-        <h4>Secciones</h4>
-        <ul>
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#salud">Salud</a></li>
-          <li><a href="#deportes">Deportes</a></li>
-          <li><a href="#nutricion">Nutrición</a></li>
-          <li><a href="#consejos">Consejos</a></li>
-          <li><a href="#calculadoras">Calculadoras</a></li>
-          <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contacto</h4>
-        <p>Proyecto académico • contacto@vidaenmovimiento.edu.example</p>
+  <div id="modalGuia" class="modal-backdrop">
+    <div class="modal-card">
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-content">
+        <button type="button" class="modal-close" id="cerrarModal">✕</button>
+        <h3 id="modalTitulo"></h3>
+        <p id="modalDesc"></p>
       </div>
     </div>
-    <div class="footer-bottom">
-      © 2026 VidaEnMovimiento. Todos los derechos reservados.
-    </div>
-  </footer>
+  </div>
+
+  <footer>© 2026 VidaEnMovimiento</footer>
 
   <script>
-    const form = document.getElementById("imcForm");
-    const valorEl = document.getElementById("imcValor");
-    const catEl = document.getElementById("imcCategoria");
+    const scrollBar = document.getElementById("scrollProgress");
+    const sectionsWithBg = Array.from(document.querySelectorAll("[data-bg]"));
+    const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
 
-    function calcularIMC() {
-      const peso = parseFloat(document.getElementById("peso").value);
-      const alturaCm = parseFloat(document.getElementById("altura").value);
-      if (!peso || !alturaCm || alturaCm <= 0) return;
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      scrollBar.style.width = `${h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0}%`;
+    }, { passive: true });
 
-      const metros = alturaCm / 100;
-      const imc = peso / (metros * metros);
-      valorEl.textContent = imc.toFixed(1);
+    const bgObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        document.documentElement.style.setProperty("--page-bg", e.target.dataset.bg);
+        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${e.target.id}`));
+      });
+    }, { rootMargin: "-35% 0px -45% 0px", threshold: 0.05 });
+    sectionsWithBg.forEach((s) => bgObserver.observe(s));
 
-      let categoria = "Peso normal";
-      if (imc < 18.5) categoria = "Bajo peso";
-      else if (imc < 25) categoria = "Peso normal";
-      else if (imc < 30) categoria = "Sobrepeso";
-      else categoria = "Obesidad";
-
-      catEl.innerHTML = `<strong>Interpretación:</strong> ${categoria} (orientativo)`;
+    function togglePanel(btn) {
+      const panel = btn.nextElementSibling;
+      const open = panel.classList.toggle("open");
+      btn.lastElementChild.textContent = open ? "−" : "+";
     }
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      calcularIMC();
+    function setTab(btn, name) {
+      const panel = btn.closest(".expand-panel");
+      panel.querySelectorAll(".tab-mini").forEach((b) => b.classList.toggle("active", b === btn));
+      panel.querySelectorAll("[data-tab-content]").forEach((box) => {
+        box.hidden = box.dataset.tabContent !== name;
+      });
+    }
+
+    document.querySelectorAll(".filter-bar").forEach((bar) => {
+      const sec = bar.closest("section");
+      const cards = Array.from(sec.querySelectorAll(".grid-3 .card"));
+      const btns = Array.from(bar.querySelectorAll(".filter-btn"));
+      btns.forEach((btn) => btn.addEventListener("click", () => {
+        btns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        cards.forEach((c) => c.classList.toggle("hidden-item", f !== "todos" && !(c.dataset.category || "").split(" ").includes(f)));
+      }));
     });
-    calcularIMC();
+
+    const FICHAS_KEY = "vida_fichas_v2";
+    function leerFichas() { try { return JSON.parse(localStorage.getItem(FICHAS_KEY)) || {}; } catch { return {}; } }
+    function toggleCompletado(id) {
+      const d = leerFichas();
+      d[id] = !d[id];
+      localStorage.setItem(FICHAS_KEY, JSON.stringify(d));
+      pintarCompletados();
+    }
+    function pintarCompletados() {
+      const d = leerFichas();
+      document.querySelectorAll("[data-badge]").forEach((el) => el.classList.toggle("visible", Boolean(d[el.dataset.badge])));
+      const depDone = ["dep-futbol","dep-basket","dep-natacion","dep-atletismo","dep-ciclismo","dep-voley"].filter((k) => d[k]).length;
+      const nutDone = ["nut-plato","nut-frutas","nut-agua","nut-snacks"].filter((k) => d[k]).length;
+      document.getElementById("contadorDeportes").textContent = `${depDone}/6 completados`;
+      document.getElementById("contadorNutricion").textContent = `${nutDone}/4 aplicados`;
+    }
+    pintarCompletados();
+
+    const modal = document.getElementById("modalGuia");
+    function abrirModal(t, img, desc) {
+      document.getElementById("modalTitulo").textContent = t;
+      document.getElementById("modalImg").src = img;
+      document.getElementById("modalDesc").textContent = desc;
+      modal.classList.add("open");
+    }
+    document.getElementById("cerrarModal").onclick = () => modal.classList.remove("open");
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+
+    const HAB_KEY = "vida_hab_v2";
+    const checks = Array.from(document.querySelectorAll(".habit-check"));
+    function leerHab() { try { return JSON.parse(localStorage.getItem(HAB_KEY)) || {}; } catch { return {}; } }
+    function syncHab() {
+      const n = checks.filter((c) => c.checked).length;
+      const pct = Math.round((n / checks.length) * 100);
+      document.getElementById("progresoBarra").style.width = `${pct}%`;
+      document.getElementById("progresoTexto").textContent = `${pct}%`;
+    }
+    const initHab = leerHab();
+    checks.forEach((c) => {
+      c.checked = Boolean(initHab[c.dataset.habit]);
+      c.onchange = () => { const cur = leerHab(); cur[c.dataset.habit] = c.checked; localStorage.setItem(HAB_KEY, JSON.stringify(cur)); syncHab(); };
+    });
+    document.getElementById("reiniciarHabitos").onclick = () => { localStorage.removeItem(HAB_KEY); checks.forEach((c) => c.checked = false); syncHab(); };
+    syncHab();
+
+    const QUIZ_KEY = "vida_quiz_best_v2";
+    const preguntas = [
+      { q: "¿Cuánto se recomienda dormir por noche?", opts: ["4 h", "7–9 h", "12 h"], ok: 1, info: "7–9 horas favorecen memoria y recuperación." },
+      { q: "¿Qué deporte tiene menor impacto articular?", opts: ["Natación", "Saltos en cemento", "Sprints fríos"], ok: 0, info: "El agua reduce la carga en articulaciones." },
+      { q: "¿Qué ayuda a evitar el sedentarismo?", opts: ["Pausas cada hora", "No levantarse", "Solo café"], ok: 0, info: "Moverse 3–5 min cada hora activa circulación." }
+    ];
+    let qi = 0, qScore = 0, qDone = false;
+    function bestQuiz() { return Number(localStorage.getItem(QUIZ_KEY) || 0); }
+    function renderQuiz() {
+      qDone = false;
+      document.getElementById("quizFeedback").classList.remove("show");
+      document.getElementById("quizSiguiente").disabled = true;
+      if (qi >= preguntas.length) {
+        const b = Math.max(bestQuiz(), qScore); localStorage.setItem(QUIZ_KEY, String(b));
+        document.getElementById("quizPregunta").textContent = `¡Listo! Puntaje: ${qScore}/${preguntas.length}`;
+        document.getElementById("quizOpciones").innerHTML = "";
+        return;
+      }
+      const item = preguntas[qi];
+      document.getElementById("quizContador").textContent = `Pregunta ${qi + 1} de ${preguntas.length}`;
+      document.getElementById("quizPuntaje").textContent = `Puntaje: ${qScore} | Mejor: ${bestQuiz()}`;
+      document.getElementById("quizPregunta").textContent = item.q;
+      const box = document.getElementById("quizOpciones"); box.innerHTML = "";
+      item.opts.forEach((o, i) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "quiz-option"; b.textContent = o;
+        b.onclick = () => {
+          if (qDone) return; qDone = true;
+          box.querySelectorAll("button").forEach((x) => x.disabled = true);
+          if (i === item.ok) { qScore++; b.classList.add("correct"); } else { b.classList.add("wrong"); box.children[item.ok].classList.add("correct"); }
+          const fb = document.getElementById("quizFeedback"); fb.textContent = item.info; fb.classList.add("show");
+          document.getElementById("quizSiguiente").disabled = false;
+        };
+        box.appendChild(b);
+      });
+    }
+    document.getElementById("quizSiguiente").onclick = () => { qi++; renderQuiz(); };
+    document.getElementById("quizReiniciar").onclick = () => { qi = 0; qScore = 0; renderQuiz(); };
+    renderQuiz();
+
+    const IMC_KEY = "vida_imc_v2";
+    function leerImc() { try { return JSON.parse(localStorage.getItem(IMC_KEY)) || []; } catch { return []; } }
+    function renderImc() {
+      const items = leerImc();
+      document.getElementById("historialImcBody").innerHTML = items.length
+        ? items.slice(0, 5).map((x) => `<tr><td>${x.f}</td><td>${x.p} kg</td><td>${x.i}</td><td>${x.c}</td></tr>`).join("")
+        : `<tr><td colspan="4">Sin registros</td></tr>`;
+    }
+    function calcImc(save = false) {
+      const p = parseFloat(document.getElementById("peso").value);
+      const h = parseFloat(document.getElementById("altura").value) / 100;
+      if (!p || !h) return;
+      const imc = (p / (h * h)).toFixed(1);
+      const c = imc < 18.5 ? "Bajo peso" : imc < 25 ? "Peso normal" : imc < 30 ? "Sobrepeso" : "Obesidad";
+      document.getElementById("imcValor").textContent = imc;
+      document.getElementById("imcCategoria").innerHTML = `<strong>Interpretación:</strong> ${c}`;
+      if (save) {
+        const items = leerImc();
+        items.unshift({ f: new Date().toLocaleDateString("es-EC", { day: "2-digit", month: "2-digit" }), p: p.toFixed(1), i: imc, c });
+        localStorage.setItem(IMC_KEY, JSON.stringify(items.slice(0, 10)));
+        renderImc();
+      }
+    }
+    document.getElementById("imcForm").onsubmit = (e) => { e.preventDefault(); calcImc(true); };
+    document.getElementById("limpiarHistorial").onclick = () => { localStorage.removeItem(IMC_KEY); renderImc(); };
+    calcImc(false); renderImc();
   </script>
 </body>
 </html>
